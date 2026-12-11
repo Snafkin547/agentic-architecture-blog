@@ -1,1 +1,17 @@
-{}
+{
+  "agentic-arch-01-5layer-overview": {
+    "id": 5237847,
+    "sha256": "2211c3f6f209161b",
+    "url": "https://dev.to/snafkin547/part-1-the-5-layer-agentic-architecture-stack-production-triage-guide-3g42"
+  },
+  "agentic-arch-02-layer1-gpu-foundations": {
+    "id": 5237849,
+    "sha256": "21c45de9abc2ab73",
+    "url": "https://dev.to/snafkin547/part-2-layer-1-foundations-why-gpu-physics-dictates-agent-architecture-3pbe"
+  },
+  "agentic-arch-03-llm-architectures": {
+    "id": 5237931,
+    "sha256": "2db17dd95f9d672e",
+    "url": "https://dev.to/snafkin547/part-3-llm-architectures-compared-transformer-vs-moe-vs-mamba-vs-hybrid-9j6"
+  }
+}
