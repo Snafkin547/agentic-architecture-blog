@@ -1,0 +1,90 @@
+name: Publish & Deploy Blog (GitHub Pages + Dev.to)
+
+on:
+  push:
+    branches: ["main"]
+  schedule:
+    # Every Monday & Friday at 08:00 UTC (= 17:00 JST / 03:00 EST)
+    - cron: "0 8 * * 1,5"
+  workflow_dispatch:
+    inputs:
+      publish_due:
+        description: "Flip at most 1 due draft post (scheduled_date <= today UTC) to published=true"
+        required: false
+        default: "false"
+        type: boolean
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages-and-devto"
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Auto-enable due scheduled post (Mon/Fri cron or manual)
+        if: github.event_name == 'schedule' || inputs.publish_due == true
+        run: |
+          python3 scripts/publish_schedule.py publish-due --max-count 1
+          if ! git diff --quiet posts/; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add posts/
+            CHANGED=$(git diff --cached --name-only | tr '\n' ' ')
+            git commit -m "Auto-publish scheduled post: ${CHANGED} [skip ci]"
+            git push origin main
+          fi
+
+      - name: Validate all 27 posts and diagrams
+        run: python3 scripts/validate_blog.py
+
+      - name: Build static site for GitHub Pages
+        run: python3 scripts/build_site.py --base-url "https://snafkin547.github.io/agentic-architecture-blog"
+
+      - name: Upload GitHub Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./_site
+
+  deploy-pages:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+
+  sync-devto:
+    needs: deploy-pages
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout latest main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Sync published posts to Dev.to (with canonical_url + GitHub Pages images)
+        env:
+          DEVTO_API_KEY: ${{ secrets.DEVTO_API_KEY }}
+        run: python3 scripts/sync_devto.py --base-url "https://snafkin547.github.io/agentic-architecture-blog"
+
+      - name: Persist updated devto_map.json
+        run: |
+          if ! git diff --quiet devto_map.json; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add devto_map.json
+            git commit -m "Update devto_map.json after Dev.to sync [skip ci]"
+            git push origin main
+          fi
