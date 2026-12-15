@@ -13,5 +13,10 @@
     "id": 5237931,
     "sha256": "2db17dd95f9d672e",
     "url": "https://dev.to/snafkin547/part-3-llm-architectures-compared-transformer-vs-moe-vs-mamba-vs-hybrid-9j6"
+  },
+  "agentic-arch-04-attention-kv-cache": {
+    "id": 5268443,
+    "sha256": "a84656a468b8a5d8",
+    "url": "https://dev.to/snafkin547/part-4-attention-anatomy-how-mha-gqa-and-mla-slash-kv-cache-memory-17m"
   }
 }
