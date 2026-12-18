@@ -18,5 +18,10 @@
     "id": 5268443,
     "sha256": "a84656a468b8a5d8",
     "url": "https://dev.to/snafkin547/part-4-attention-anatomy-how-mha-gqa-and-mla-slash-kv-cache-memory-17m"
+  },
+  "agentic-arch-05-hbm-wall-serving": {
+    "id": 5304397,
+    "sha256": "638a67cacd6d4ef2",
+    "url": "https://dev.to/snafkin547/part-5-the-llm-inference-bottleneck-prefill-vs-decode-and-the-hbm-wall-4686"
   }
 }
