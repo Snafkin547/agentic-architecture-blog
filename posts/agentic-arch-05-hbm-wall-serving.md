@@ -5,7 +5,7 @@ series: "Production Agentic AI Architecture"
 episode: 5
 layer: "Layer 1: LLM & GPU Foundations"
 tags: ["llm", "gpu", "performance", "cloud"]
-published: false
+published: true
 scheduled_date: "2026-12-18"
 ---
 
