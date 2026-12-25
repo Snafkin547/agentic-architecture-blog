@@ -28,5 +28,10 @@
     "id": 5331161,
     "sha256": "8e125a19fa733b7f",
     "url": "https://dev.to/snafkin547/part-6-why-temperature0-is-still-non-deterministic-in-production-llms-3do1"
+  },
+  "agentic-arch-07-layer2-knowledge-state": {
+    "id": 5369331,
+    "sha256": "a38fdee779b95e8a",
+    "url": "https://dev.to/snafkin547/part-7-layer-2-overview-designing-knowledge-memory-state-outside-stateless-llms-4ok7"
   }
 }
