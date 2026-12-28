@@ -5,7 +5,7 @@ series: "Production Agentic AI Architecture"
 episode: 8
 layer: "Layer 2: Knowledge, Context & State"
 tags: ["rag", "vectorsearch", "llm", "ai"]
-published: false
+published: true
 scheduled_date: "2026-12-28"
 ---
 
