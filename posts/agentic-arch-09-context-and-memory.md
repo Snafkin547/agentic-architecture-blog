@@ -5,7 +5,7 @@ series: "Production Agentic AI Architecture"
 episode: 9
 layer: "Layer 2: Knowledge, Context & State"
 tags: ["ai", "llm", "architecture", "cloud"]
-published: false
+published: true
 scheduled_date: "2027-01-01"
 ---
 
