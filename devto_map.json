@@ -38,5 +38,10 @@
     "id": 5397677,
     "sha256": "89a03bc27a23118b",
     "url": "https://dev.to/snafkin547/part-8-vector-indexing-compression-in-rag-hnsw-ivf-pq-scann-diskann-sq8pqbq-131"
+  },
+  "agentic-arch-09-context-and-memory": {
+    "id": 5433353,
+    "sha256": "2ea17eac79702065",
+    "url": "https://dev.to/snafkin547/part-9-context-engineering-4-tier-agent-memory-4-patterns-to-stop-context-rot-4mjd"
   }
 }
